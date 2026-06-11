@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temas Interativos</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:40px;
+}
+
+.cards{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:180px;
+    height:100px;
+    background:#007bff;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card:hover{
+    background:#0056b3;
+    transform:translateY(-5px);
+}
+
+#conteudo{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#007bff;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Tecnologias Web</h1>
+
+<div class="cards">
+    <div class="card" onclick="mostrarTema('html')">HTML</div>
+    <div class="card" onclick="mostrarTema('css')">CSS</div>
+    <div class="card" onclick="mostrarTema('js')">JavaScript</div>
+    <div class="card" onclick="mostrarTema('react')">React</div>
+    <div class="card" onclick="mostrarTema('node')">Node.js</div>
+</div>
+
+<div id="conteudo">
+    <h2>Selecione um tema</h2>
+    <p>Clique em um dos cards para visualizar as informações.</p>
+</div>
+
+<script>
+
+function mostrarTema(tema){
+
+    const conteudo = document.getElementById("conteudo");
+
+    const temas = {
+
+        html: `
+            <h2>HTML</h2>
+            <p><strong>Definição:</strong> HTML é a linguagem de marcação utilizada para estruturar páginas web.</p>
+            <p><strong>Função:</strong> Organizar textos, imagens, links, tabelas e formulários.</p>
+        `,
+
+        css: `
+            <h2>CSS</h2>
+            <p><strong>Definição:</strong> CSS é a linguagem responsável pela aparência visual do site.</p>
+            <p><strong>Função:</strong> Aplicar cores, fontes, espaçamentos, layouts e animações.</p>
+        `,
+
+        js: `
+            <h2>JavaScript</h2>
+            <p><strong>Definição:</strong> Linguagem de programação usada para criar interatividade.</p>
+            <p><strong>Função:</strong> Manipular elementos da página, validar formulários e consumir APIs.</p>
+        `,
+
+        react: `
+            <h2>React</h2>
+            <p><strong>Definição:</strong> Biblioteca JavaScript criada pelo Facebook.</p>
+            <p><strong>Função:</strong> Construir interfaces modernas usando componentes reutilizáveis.</p>
+        `,
+
+        node: `
+            <h2>Node.js</h2>
+            <p><strong>Definição:</strong> Ambiente de execução JavaScript no servidor.</p>
+            <p><strong>Função:</strong> Criar APIs, sistemas backend e aplicações em tempo real.</p>
+        `
+    };
+
+    conteudo.innerHTML = temas[tema];
+}
+
+</script>
+
+</body>
+</html>
